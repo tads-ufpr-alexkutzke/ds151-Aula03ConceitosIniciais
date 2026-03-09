@@ -1,15 +1,15 @@
 import { View, StyleSheet, Text, Image } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from "react";
 
 interface MovieProps {
   imageUrl: string,
-  name: string
+  id: number,
+  name: string,
+  favorite: boolean,
+  onHeartClick: (id: number) => void,
 }
 
-const Movie = ({ imageUrl, name }: MovieProps) => {
-
-  const [favorite, setFavorite] = useState(false);
+const Movie = ({ id, imageUrl, name, favorite, onHeartClick }: MovieProps) => {
 
   const heart = favorite ? "heart" : "heart-outline";
 
@@ -25,9 +25,7 @@ const Movie = ({ imageUrl, name }: MovieProps) => {
       >
         {name}
       </Text>
-      <Ionicons name={heart} size={24} color="black" onPress={() => {
-        setFavorite(!favorite);
-      }} />
+      <Ionicons name={heart} size={24} color="black" onPress={() => onHeartClick(id)} />
     </View>
   )
 }
