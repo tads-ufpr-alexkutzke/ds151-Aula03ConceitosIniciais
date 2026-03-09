@@ -1,31 +1,35 @@
 import { View, StyleSheet, Text, Image } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-interface MovieProps {
-  imageUrl: string,
-  id: number,
-  name: string,
-  favorite: boolean,
-  onHeartClick: (id: number) => void,
+export interface MovieData {
+  id: number;
+  name: string;
+  poster: string;
+  favorite: boolean;
 }
 
-const Movie = ({ id, imageUrl, name, favorite, onHeartClick }: MovieProps) => {
+interface MovieProps {
+  movie: MovieData;
+  onHeartClick: (id: number) => void;
+}
 
-  const heart = favorite ? "heart" : "heart-outline";
+const Movie = ({ movie, onHeartClick }: MovieProps) => {
+
+  const heart = movie.favorite ? "heart" : "heart-outline";
 
   return (
     <View style={styles.movie}>
       <Image
-        source={{ uri: imageUrl }}
+        source={{ uri: movie.poster }}
         style={styles.image}
         resizeMode="cover"
       />
       <Text
         style={styles.name}
       >
-        {name}
+        {movie.name}
       </Text>
-      <Ionicons name={heart} size={24} color="black" onPress={() => onHeartClick(id)} />
+      <Ionicons name={heart} size={24} color="black" onPress={() => onHeartClick(movie.id)} />
     </View>
   )
 }

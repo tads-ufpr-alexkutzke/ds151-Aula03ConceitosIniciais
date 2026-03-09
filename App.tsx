@@ -3,8 +3,9 @@ import { FlatList, StyleSheet, Text } from 'react-native';
 import { useState } from 'react';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Movie from './src/movie';
+import { MovieData } from './src/movie';
 
-export const top10Movies = [
+export const top10Movies: Array<MovieData> = [
   {
     id: 1,
     name: "Um Sonho de Liberdade",
@@ -86,7 +87,7 @@ const App = () => {
           data={movies}
           keyExtractor={item => item.id + ""}
           renderItem={({ item }) =>
-            <Movie id={item.id} imageUrl={item.poster} name={item.name} favorite={item.favorite} onHeartClick={(id: number) => {
+            <Movie movie={item} onHeartClick={(id: number) => {
               const newMovies = movies.map((movie) =>
                 movie.id === id ?
                   { ...movie, favorite: !movie.favorite } : movie
